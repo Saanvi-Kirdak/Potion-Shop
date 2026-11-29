@@ -38,8 +38,7 @@ release(){
 
 }
 
-function mousePressed(){
-customer.clicked();
+function mousePressed(){c
 
     gooArea.clicked();
     safArea.clicked();
@@ -50,6 +49,12 @@ customer.clicked();
     bloodArea.clicked();
     waterArea.clicked();
     cinArea.clicked();
+}
+
+function keyPressed(){
+    if(key === 'c'){
+        customer.clicked();
+    }
 }
 
 function mouseDragged(){
