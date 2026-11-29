@@ -38,7 +38,7 @@ release(){
 
 }
 
-function mousePressed(){c
+function mousePressed(){
 
     gooArea.clicked();
     safArea.clicked();
