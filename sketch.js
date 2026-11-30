@@ -69,15 +69,15 @@ async function setup() {
   water.resize(400,400);
   cin = await loadImage('/assets/cinamon.png');
   cin.resize(400,400);
-  waterArea = new Ingredient(water, 25, 325);
-  bloodArea = new Ingredient(blood, 80, 325);
-  sugarArea = new Ingredient(sugar, 375, 310);
-  eyesArea = new Ingredient(eyes, 125, 310);
-  mintArea = new Ingredient(mint, 450, 225);
-  gooArea = new Ingredient(goo, 470, 275);
-  safArea = new Ingredient(saf, 470, 325);
-  lizzardArea = new Ingredient(lizzard, 250, 275);
-  cinArea = new Ingredient(cin, 425, 325);
+  waterArea = new DraggableIngredient(water, 25, 325, "water");
+  bloodArea = new DraggableIngredient(blood, 80, 325, "blood");
+  sugarArea = new DraggableIngredient(sugar, 375, 310, "brown sugar");
+  eyesArea = new DraggableIngredient(eyes, 125, 310, "eyes");
+  mintArea = new DraggableIngredient(mint, 450, 225, "mint");
+  gooArea = new DraggableIngredient(goo, 470, 275, "goo");
+  safArea = new DraggableIngredient(saf, 470, 325, "saffron");
+  lizzardArea = new DraggableIngredient(lizzard, 250, 275, "lizard");
+  cinArea = new DraggableIngredient(cin, 425, 325, "cinnamon");
   buff = new Customer(buffLady);
 
   customerImages = [
@@ -97,14 +97,20 @@ async function setup() {
 function draw() {
   imageMode(CORNER);
   image(cafe,0,0);
+
+  //draw counter first
+  image(counter,0,0);
+
+  //draw customer on top of counter
   if(customer){
     customer.motion();
+    
     if(customer.potionCompleted){
       newCustomer();
     }
   }
-  imageMode(CORNER);
-  image(counter,0,0);
+
+  //show ingredients
   gooArea.show();
   safArea.show();
   mintArea.show();
@@ -114,4 +120,5 @@ function draw() {
   bloodArea.show();
   waterArea.show();
   cinArea.show();
+  showBrewUI();
 }

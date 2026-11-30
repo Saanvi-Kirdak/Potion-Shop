@@ -7,9 +7,62 @@ class Potion {
       this.determineName();
   }
 
-    determineName() {
-      console.log("determineName, ingredients: " + ingredients)
-      if(ingredients.includes("water") 
+  determineName() {
+    console.log("determineName, ingredients: " + this.ingredients);
+      
+    const recipes = [
+      {
+        ingredients: ["water", "brown sugar", "saffron", "mint"],
+        name: "Sleep Potion"
+      },
+      {
+        ingredients: ["eyes", "blood", "goo", "lizard"],
+        name: "Death Potion"
+      },
+      {
+        ingredients: ["blood", "brown sugar", "cinnamon", "saffron"],
+        name: "Love Potion"
+      },
+      {
+        ingredients: ["saffron", "cinnamon", "blood", "goo"],
+        name: "Transformation Potion"
+      },
+      {
+        ingredients: ["mint", "water", "goo"],
+        name: "Health Potion"
+      },
+      {
+        ingredients: ["water", "goo", "lizard"],
+        name: "Invisibility Potion"
+      },
+      {
+        ingredients: ["water", "mint"],
+        name: "Holy Water"
+      },
+    ];
+
+    //sort ingredients so their order doesn't matter
+    const selected = [...this.ingredients].sort();
+
+    const matchingRecipe = recipes.find(recipe => {
+      const required = [...recipe.ingredients].sort();
+
+      return selected.length === required.length &&
+        selected.every((ingredient, index) =>
+          ingredient === required[index]
+        );
+    });
+
+    if (matchingRecipe) {
+      this.name = matchingRecipe.name;
+    } else {
+      this.name = "Not a Potion";
+    }
+
+    console.log ("Potion created:", this.name);
+  }
+}    
+    /*if(ingredients.includes("water") 
         && ingredients.includes("brown sugar") 
         && ingredients.includes("saffron") 
         && ingredients.includes("mint")) {
@@ -43,6 +96,4 @@ class Potion {
       } else {
           this.name = "Not a Potion";
       }
-
-  }
-}
+    }*/
