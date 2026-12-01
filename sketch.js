@@ -33,6 +33,10 @@ let waterArea;
 
 async function setup() {
   createCanvas(500, 400);
+  pageOne = await loadImage('/assets/realPage1.png');
+  pageTwo = await loadImage('/assets/realPage2.png');
+  pageThree = await loadImage('/assets/realPage3.png');
+  pageFour = await loadImage('/assets/realPage4.png');
   cafe = await loadImage('/assets/realcafe.jpg');
   cafe.resize(500,400);
   bearLady = await loadImage('/assets/bearLady.png');
@@ -98,11 +102,7 @@ function draw() {
   imageMode(CORNER);
   image(cafe,0,0);
 
-  //draw counter first
-  image(counter,0,0);
-
-  //draw customer on top of counter
-  if(customer){
+   if(customer){
     customer.motion();
     
     if(customer.potionCompleted){
@@ -110,6 +110,11 @@ function draw() {
     }
   }
 
+
+  imageMode(CORNER);
+  image(counter,0,0);
+
+ 
   //show ingredients
   gooArea.show();
   safArea.show();
