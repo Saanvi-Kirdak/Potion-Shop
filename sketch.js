@@ -33,10 +33,14 @@ let waterArea;
 
 async function setup() {
   createCanvas(500, 400);
-  pageOne = await loadImage('/assets/realPage1.png');
-  pageTwo = await loadImage('/assets/realPage2.png');
-  pageThree = await loadImage('/assets/realPage3.png');
-  pageFour = await loadImage('/assets/realPage4.png');
+  pages[0] = await loadImage('/assets/realPage1.png');
+  pages[0].resize(250,200);
+  pages[1] = await loadImage('/assets/realPage2.png');
+  pages[1].resize(250,200);
+  pages[2] = await loadImage('/assets/realPage3.png');
+  pages[2].resize(250,200);
+  pages[3] = await loadImage('/assets/realPage4.png');
+  pages[3].resize(250,200);
   cafe = await loadImage('/assets/realcafe.jpg');
   cafe.resize(500,400);
   bearLady = await loadImage('/assets/bearLady.png');
@@ -126,4 +130,6 @@ function draw() {
   waterArea.show();
   cinArea.show();
   showBrewUI();
+
+  bookShow();
 }

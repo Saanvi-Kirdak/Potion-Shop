@@ -1,19 +1,14 @@
 let pages = [];
-let pageOne;
-let pageTwo;
-let pageThree;
-let pageFour;
+let currentPage = 0;
+
 
 let display = false;
 
 
 
 function bookShow(){
+    if(display === true){
 imageMode(CENTER);
-image(pageOne, 250, 200);
-}
-
-if(mouseClicked() && dist(mouseX, mouseY, 80, 350 ) <= 30){
-display = true;
-bookShow();
+image(pages[currentPage], 250, 200);
+    }
 }

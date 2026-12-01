@@ -67,6 +67,9 @@ function mousePressed() {
         brewPotion();
         return;
     }
+    if(dist(mouseX, mouseY, 80, 350 ) <= 30){
+display = true;
+}
 
     gooArea.clicked();
     safArea.clicked();
@@ -83,6 +86,13 @@ function keyPressed(){
     if(key === 'c'){
         customer.clicked();
     }
+   if(key === RIGHT_ARROW){
+        currentPage = (currentPage + 1) % pages.length;
+    }
+    if(key === 'Enter'){
+        display = false;
+    }
+
 }
 
 function mouseDragged(){
