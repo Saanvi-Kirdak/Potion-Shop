@@ -103,23 +103,29 @@ async function setup() {
 }
   
 function draw() {
+  //1 background
   imageMode(CORNER);
   image(cafe,0,0);
 
-   if(customer){
+  //2 customer (behind counter)
+  if (customer) {
     customer.motion();
-    
-    if(customer.potionCompleted){
+  }
+
+  //3 counter (infront of customer)
+  imageMode(CORNER);
+  image(counter,0,0);
+
+  //4 textbox
+  if (customer) {
+    showCustomerOrder();
+
+    if (customer.potionCompleted) {
       newCustomer();
     }
   }
 
-
-  imageMode(CORNER);
-  image(counter,0,0);
-
- 
-  //show ingredients
+  //5 ingredients
   gooArea.show();
   safArea.show();
   mintArea.show();
@@ -129,7 +135,10 @@ function draw() {
   bloodArea.show();
   waterArea.show();
   cinArea.show();
+  
+  //6 brewing interface
   showBrewUI();
 
+  //7 recipe book
   bookShow();
 }

@@ -30,16 +30,61 @@ class Customer {
     }
 
     clicked(){
-                if(dist(mouseX, mouseY, this.x, this.y) < 500){
-                this.potionCompleted = true;
-            }
+        if(dist(mouseX, mouseY, this.x, this.y) < 500){
+        this.potionCompleted = true;
         }
     }
+}
 
-    function newCustomer(){
-        let randomImg = random(customerImages);
-        customer = new Customer(randomImg);
-    }
+let potionOptions = [
+    "Sleep Potion",
+    "Death Potion",
+    "Love Potion",
+    "Transformation Potion",
+    "Health Potion",
+    "Invisibility Potion",
+    "Holy Water"
+];
 
+function newCustomer(){
+    let randomImg = random(customerImages);
+    customer = new Customer(randomImg);
 
+    // give the customer a random potion order
+    customer.requestedPotion = random(potionOptions);
+}
+
+function showCustomerOrder() {
+    if (!customer) return;
+
+    push();
+
+    //parchment textbox
+    rectMode(CORNER);
+    fill(248, 231, 194);
+    stroke(125, 88, 55);
+    strokeWeight(3);
+    rect(12, 15, 205, 75, 12);
+
+    //inner border
+    noFill();
+    stroke(190, 151, 102);
+    strokeWeight(1);
+    rect(18, 21, 193, 63, 8);
+
+    //heading
+    noStroke();
+    fill(105, 70, 43);
+    textFont("Georgia");
+    textAlign(CENTER, CENTER);
+    textSize(13);
+    text("CUSTOMER ORDER", 114, 36);
+
+    //requested potion
+    fill(75, 48, 35);
+    textSize(16);
+    text(customer.requestedPotion, 114, 62);
+
+    pop();
+}
 
